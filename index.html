@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GOSSIPGIRL</title>
-    <!-- Подключаем шрифт Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;400&display=swap" rel="stylesheet">
@@ -15,20 +14,16 @@
             color: #ffffff;
             font-family: 'Montserrat', sans-serif;
             text-align: center;
-            /* Замени background.jpg на свою картинку с городом */
             background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
                         url('background.jpg') no-repeat center center fixed;
             background-size: cover;
             min-height: 100vh;
         }
-        
         header { 
             padding: 40px 20px; 
             border-bottom: 1px solid #ffffff; 
             text-align: center;
         }
-        
-        /* СТИЛЬ ЗАГОЛОВКА ПОД GOSSIP GIRL */
         h1 {
             margin: 0;
             font-size: clamp(1.6rem, 8vw, 3.5rem);
@@ -40,10 +35,34 @@
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.6),
                          0 0 20px rgba(255, 255, 255, 0.4),
                          0 0 40px rgba(255, 255, 255, 0.2);
-            white-spase: nowrap;
+            white-space: nowrap;
         }
-
-        /* Блок BREAKING NEWS */
+        .welcome-block {
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+            padding: 20px;
+        }
+        .welcome-block h2 {
+            margin: 0 0 10px 0;
+            font-size: clamp(2rem, 10vw, 4rem);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-weight: 100;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+        .welcome-block p {
+            margin: 5px 0;
+            font-size: 1.2rem;
+            color: #cccccc;
+            font-weight: 300;
+            line-height: 1.4;
+        }
+        .welcome-block b {
+            color: #ffffff;
+            font-weight: 700;
+       }
         .breaking-block {
             max-width: 800px;
             margin: 50px auto;
@@ -59,8 +78,6 @@
             letter-spacing: 4px;
             font-weight: 200;
         }
-
-        /* Форма */
         .form-container {
             max-width: 600px;
             margin: 40px auto;
@@ -89,7 +106,6 @@
             outline: none;
         }
         .form-group textarea:focus { border-color: #cccccc; }
-        
         button.submit-btn {
             background: #ffffff;
             color: #000000;
@@ -106,8 +122,6 @@
             background: #cccccc;
             transform: scale(1.05);
         }
-
-        /* Подвал (XOXO и фраза) */
         footer {
             margin-top: 60px;
             padding-bottom: 40px;
@@ -130,35 +144,30 @@
     </style>
 </head>
 <body>
-
     <header>
-        <!-- Заголовок без NEWS -->
         <h1>GOSSIPGIRL</h1>
     </header>
-
+    <div class="welcome-block">
+        <h2>Welcome</h2>
+        <p>to Gossip Girl. Здесь всё обо всех и обо всём.</p>
+        <p>Все сплетни отправляют <b>анонимно</b>.</p>
+    </div>
     <div class="breaking-block">
         <h2>BREAKING NEWS</h2>
     </div>
-
     <div class="form-container">
-        <!-- Форма отправки -->
         <form action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="686d9430-f209-4f58-b520-4a04ad88e410">
-
             <div class="form-group">
                 <label for="tip">Написать сплетню</label>
                 <textarea id="tip" name="message" rows="4" placeholder="Твой инсайд здесь..." required></textarea>
             </div>
-
             <button type="submit" class="submit-btn">Отправить сплетню</button>
         </form>
     </div>
-
     <footer>
-        <!-- Объединили две нижние строки в одну визуальную композицию -->
         <span class="signature-line">XOXO, Gossipgirl</span>
         <span class="tagline-line">Тайна всегда выходит наружу</span>
     </footer>
-
 </body>
-</html>
+</html> 
