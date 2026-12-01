@@ -7,75 +7,157 @@
     <!-- Подключаем шрифт Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;400&display=swap" rel="stylesheet">
     <style>
         body {
             margin: 0;
             padding: 0;
             color: #ffffff;
-            font-family: 'Arial', sans-serif;
+            font-family: 'Montserrat', sans-serif;
             text-align: center;
+            /* Замени background.jpg на свою картинку с городом */
             background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
                         url('background.jpg') no-repeat center center fixed;
             background-size: cover;
+            min-height: 100vh;
         }
-        header { padding: 40px 20px; border-bottom: 1px solid #ffffff; }
+        
+        header { 
+            padding: 40px 20px; 
+            border-bottom: 1px solid #ffffff; 
+            text-align: center;
+        }
         
         /* СТИЛЬ ЗАГОЛОВКА ПОД GOSSIP GIRL */
         h1 {
             margin: 0;
             font-size: 3.5rem;
             text-transform: uppercase;
-            letter-spacing: 12px; /* Растягиваем буквы, как в оригинале */
-            font-weight: 100;     /* Тонкое начертание */
+            letter-spacing: 12px;
+            font-weight: 100;
             font-family: 'Montserrat', sans-serif;
             color: #ffffff;
-            /* Эффект свечения (как на фото) */
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.6),
                          0 0 20px rgba(255, 255, 255, 0.4),
                          0 0 40px rgba(255, 255, 255, 0.2);
         }
 
-        nav { margin-top: 20px; }
-        nav a { color: #ffffff; text-decoration: none; font-size: 1.2rem; margin: 0 15px; text-transform: uppercase; font-weight: bold; }
-        nav a:hover { color: #cccccc; }
-        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        .post { background-color: rgba(17, 17, 17, 0.85); padding: 20px; margin-bottom: 20px; border-left: 3px solid #ffffff; text-align: left; }
-        .post h2 { color: #ffffff; margin-top: 0; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 4px; }
-        .post p { color: #aaaaaa; line-height: 1.6; font-style: italic; }
-        footer { margin-top: 60px; padding-bottom: 40px; text-align: center; }
-        .signature { font-size: 1.5rem; color: #ffffff; font-style: italic; margin-bottom: 10px; display: block; font-family: 'Montserrat', sans-serif; }
-        .tagline { font-size: 1rem; color: #aaaaaa; font-style: italic; letter-spacing: 2px; font-family: 'Montserrat', sans-serif; }
+        /* Блок BREAKING NEWS */
+        .breaking-block {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            border-left: 3px solid #ffffff;
+            background-color: rgba(17, 17, 17, 0.85);
+            text-align: left;
+        }
+        .breaking-block h2 {
+            margin: 0 0 15px 0;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 200;
+        }
+
+        /* Форма */
+        .form-container {
+            max-width: 600px;
+            margin: 40px auto;
+            text-align: left;
+            padding: 0 20px;
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label {
+            display: block;
+            color: #ffffff;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(17, 17, 17, 0.85);
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            box-sizing: border-box;
+            resize: vertical;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            outline: none;
+        }
+        .form-group textarea:focus { border-color: #cccccc; }
+        
+        button.submit-btn {
+            background: #ffffff;
+            color: #000000;
+            padding: 12px 30px;
+            border: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 2px;
+            font-family: 'Montserrat', sans-serif;
+            transition: transform 0.2s, background 0.2s;
+        }
+        button.submit-btn:hover {
+            background: #cccccc;
+            transform: scale(1.05);
+        }
+
+        /* Подвал (XOXO и фраза) */
+        footer {
+            margin-top: 60px;
+            padding-bottom: 40px;
+            text-align: center;
+        }
+        .signature-line {
+            font-size: 1.5rem;
+            color: #ffffff;
+            font-style: italic;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .tagline-line {
+            font-size: 1rem;
+            color: #aaaaaa;
+            font-style: italic;
+            letter-spacing: 2px;
+            display: block;
+        }
     </style>
 </head>
 <body>
+
     <header>
+        <!-- Заголовок без NEWS -->
         <h1>GOSSIPGIRL</h1>
-        <nav>
-            <a href="#">News</a>
-        </nav>
     </header>
 
-    <div class="container">
-        <div class="post">
-            <h2>Breaking News</h2>
-        </div>
+    <div class="breaking-block">
+        <h2>BREAKING NEWS</h2>
     </div>
 
-    <form action="https://api.web3forms.com/submit" method="POST" style="margin-top:40px; max-width:800px; margin-left:auto; margin-right:auto; padding:0 20px; text-align:left;">
-        <input type="hidden" name="access_key" value="ВСТАВЬ_СЮДА_СВОЙ_ACCESS_KEY">
+    <div class="form-container">
+        <!-- Форма отправки -->
+        <form action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="686d9430-f209-4f58-b520-4a04ad88e410">
 
-        <label for="nick" style="font-weight:bold; display:block; margin-bottom:6px; font-family: 'Montserrat', sans-serif;">Анонимно</label>
+            <div class="form-group">
+                <label for="tip">Твоя сплетня</label>
+                <textarea id="tip" name="message" rows="4" placeholder="Твой инсайд здесь..." required></textarea>
+            </div>
 
-        <label for="tip" style="font-weight:bold; display:block; margin-bottom:6px; font-family: 'Montserrat', sans-serif;">Твоя сплетня</label>
-        <textarea id="tip" name="message" rows="4" placeholder="Твой инсайд здесь..." style="width:100%; padding:10px; background:rgba(17,17,17,0.85); border:1px solid #fff; color:#fff; box-sizing:border-box; resize:vertical; margin-bottom:15px; font-family: 'Montserrat', sans-serif;"></textarea>
-
-        <button type="submit" style="background:#ffffff; color:#000000; padding:12px 24px; border:none; font-weight:bold; text-transformase; cursor:pointer; letter-spacing:2px; font-family: 'Montserrat', sans-serif;">Написать сплетню</button>
-    </form>
+            <button type="submit" class="submit-btn">Отправить</button>
+        </form>
+    </div>
 
     <footer>
-        <span class="signature">XOXO, Gossipgirl</span>
-        <span class="tagline">Тайна всегда выходит наружу</span>
+        <!-- Объединили две нижние строки в одну визуальную композицию -->
+        <span class="signature-line">XOXO, Gossipgirl</span>
+        <span class="tagline-line">Тайна всегда выходит наружу</span>
     </footer>
+
 </body>
 </html>
