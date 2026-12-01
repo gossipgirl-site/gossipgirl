@@ -4,117 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GOSSIPGIRL</title>
+    <!-- Подключаем шрифт Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200&display=swap" rel="stylesheet">
     <style>
         body {
-            background-color: #000000; /* Чёрный фон */
-            color: #ffffff; /* Белый текст */
-            font-family: 'Arial', sans-serif;
             margin: 0;
             padding: 0;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
             text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+                        url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
         }
-
-        header {
-            padding: 40px 20px;
-            border-bottom: 1px solid #ffffff;
-        }
-
+        header { padding: 40px 20px; border-bottom: 1px solid #ffffff; }
+        
+        /* СТИЛЬ ЗАГОЛОВКА ПОД GOSSIP GIRL */
         h1 {
             margin: 0;
-            font-size: 3rem;
+            font-size: 3.5rem;
             text-transform: uppercase;
-            letter-spacing: 5px;
-            color: #ffffff; /* Белый заголовок */
-        }
-
-        nav {
-            margin-top: 20px;
-        }
-
-        nav a {
+            letter-spacing: 12px; /* Растягиваем буквы, как в оригинале */
+            font-weight: 100;     /* Тонкое начертание */
+            font-family: 'Montserrat', sans-serif;
             color: #ffffff;
-            text-decoration: none;
-            font-size: 1.2rem;
-            margin: 0 15px;
-            text-transform: uppercase;
-            font-weight: bold;
+            /* Эффект свечения (как на фото) */
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.6),
+                         0 0 20px rgba(255, 255, 255, 0.4),
+                         0 0 40px rgba(255, 255, 255, 0.2);
         }
 
-        nav a:hover {
-            color: #cccccc; /* Серый при наведении */
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .post {
-            background-color: #111111;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-left: 3px solid #ffffff; /* Белая полоска слева */
-            text-align: left;
-        }
-
-        .post h2 {
-            color: #ffffff;
-            margin-top: 0;
-        }
-
-        .post p {
-            color: #cccccc;
-            line-height: 1.6;
-        }
-
-        form {
-            margin-top: 40px;
-            text-align: left;
-        }
-
-        label {
-            display: block;
-            color: #ffffff;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-
-        input[type="text"], textarea {
-            width: 100%;
-            padding: 10px;
-            background-color: #111111;
-            border: 1px solid #ffffff;
-            color: #ffffff;
-            box-sizing: border-box;
-            margin-bottom: 10px;
-        }
-
-        button {
-            background-color: #ffffff;
-            color: #000000;
-            padding: 10px 20px;
-            border: none;
-            cursor: pointer;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-
-        button:hover {
-            background-color: #cccccc;
-        }
-
-        footer {
-            margin-top: 60px;
-            padding-bottom: 40px;
-            font-size: 1.5rem;
-            color: #ffffff;
-            font-style: italic;
-        }
+        nav { margin-top: 20px; }
+        nav a { color: #ffffff; text-decoration: none; font-size: 1.2rem; margin: 0 15px; text-transform: uppercase; font-weight: bold; }
+        nav a:hover { color: #cccccc; }
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .post { background-color: rgba(17, 17, 17, 0.85); padding: 20px; margin-bottom: 20px; border-left: 3px solid #ffffff; text-align: left; }
+        .post h2 { color: #ffffff; margin-top: 0; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 4px; }
+        .post p { color: #aaaaaa; line-height: 1.6; font-style: italic; }
+        footer { margin-top: 60px; padding-bottom: 40px; text-align: center; }
+        .signature { font-size: 1.5rem; color: #ffffff; font-style: italic; margin-bottom: 10px; display: block; font-family: 'Montserrat', sans-serif; }
+        .tagline { font-size: 1rem; color: #aaaaaa; font-style: italic; letter-spacing: 2px; font-family: 'Montserrat', sans-serif; }
     </style>
 </head>
 <body>
-
     <header>
         <h1>GOSSIPGIRL</h1>
         <nav>
@@ -123,28 +57,26 @@
     </header>
 
     <div class="container">
-        <!-- Пост 1 -->
         <div class="post">
-            <h2>Breaking News: The Party of the Year</h2>
-            <p>Rumors are flying that the biggest event of the season is happening this weekend. Sources say the guest list is top secret, but someone leaked a few names...</p>
-        </div>
-
-        <!-- Пост 2 -->
-        <div class="post">
-            <h2>Exclusive: Who Broke Up?</h2>
-            <p>We got a tip that a certain couple from the Upper East Side is no longer together. Details are scarce, but our spies are on the case.</p>
+            <h2>Breaking News</h2>
         </div>
     </div>
 
-    <form>
-        <label for="tip">Слить наводку (Submit a Tip)</label>
-        <input type="text" id="tip" placeholder="Твой инсайд здесь...">
-        <button type="submit">Отправить</button>
+    <form action="https://api.web3forms.com/submit" method="POST" style="margin-top:40px; max-width:800px; margin-left:auto; margin-right:auto; padding:0 20px; text-align:left;">
+        <input type="hidden" name="access_key" value="ВСТАВЬ_СЮДА_СВОЙ_ACCESS_KEY">
+
+        <label for="nick" style="font-weight:bold; display:block; margin-bottom:6px; font-family: 'Montserrat', sans-serif;">Имя (необязательно)</label>
+        <input type="text" id="nick" name="name" placeholder="Твой ник или анонимно" style="width:100%; padding:10px; background:rgba(17,17,17,0.85); border:1px solid #fff; color:#fff; box-sizing:border-box; margin-bottom:15px; font-family: 'Montserrat', sans-serif;">
+
+        <label for="tip" style="font-weight:bold; display:block; margin-bottom:6px; font-family: 'Montserrat', sans-serif;">Твоя сплетня</label>
+        <textarea id="tip" name="message" rows="4" placeholder="Напиши, что все должны узнать..." style="width:100%; padding:10px; background:rgba(17,17,17,0.85); border:1px solid #fff; color:#fff; box-sizing:border-box; resize:vertical; margin-bottom:15px; font-family: 'Montserrat', sans-serif;"></textarea>
+
+        <button type="submit" style="background:#ffffff; color:#000000; padding:12px 24px; border:none; font-weight:bold; text-transformase; cursor:pointer; letter-spacing:2px; font-family: 'Montserrat', sans-serif;">Написать сплетню</button>
     </form>
 
     <footer>
-        XOXO, Gossipgirl
+        <span class="signature">XOXO, Gossipgirl</span>
+        <span class="tagline">Тайна всегда выходит наружу</span>
     </footer>
-
 </body>
-</html>
+</html>:upperc
