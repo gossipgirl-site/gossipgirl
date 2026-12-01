@@ -1,88 +1,150 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Сплетница — единственный источник</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0d0d0d; --text: #f5f0e8; --gold: #c9a45c; --muted: #9a9184;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--bg); color: var(--text);
-         font-family: 'Manrope', sans-serif; line-height: 1.7; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOSSIPGIRL</title>
+    <style>
+        body {
+            background-color: #000000; /* Чёрный фон */
+            color: #ffffff; /* Белый текст */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
 
-  header { text-align: center; padding: 70px 20px 40px; border-bottom: 1px solid #2a2a2a; }
-  h1 { font-family: 'Playfair Display', serif; font-size: 42px; letter-spacing: 4px; }
-  h1 span { color: var(--gold); font-style: italic; }
-  .tagline { color: var(--muted); margin-top: 10px; font-size: 15px; }
+        header {
+            padding: 40px 20px;
+            border-bottom: 1px solid #ffffff;
+        }
 
-  article { padding: 60px 0; border-bottom: 1px solid #2a2a2a; }
-  .category { color: var(--gold); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
-  h2 { font-family: 'Playfair Display', serif; font-size: 30px; margin: 12px 0 6px; }
-  .time { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
-  .teaser { font-style: italic; color: var(--muted); border-left: 2px solid var(--gold);
-            padding-left: 16px; margin-bottom: 20px; }
-  .sign { text-align: right; color: var(--gold); font-style: italic; margin-top: 24px; }
+        h1 {
+            margin: 0;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #ffffff; /* Белый заголовок */
+        }
 
-  .tips { padding: 60px 0; text-align: center; }
-  .tips h3 { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 8px; }
-  .tips form { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
-  .tips input, .tips textarea { background: #1a1a1a; border: 1px solid #333; color: var(--text);
-         padding: 14px; font-family: inherit; font-size: 15px; }
-  .tips button { background: var(--gold); color: #0d0d0d; border: none; padding: 14px;
-         font-weight: 600; letter-spacing: 2px; cursor: pointer; text-transform: uppercase; }
-  .tips button:hover { background: #d8b878; }
+        nav {
+            margin-top: 20px;
+        }
 
-  .fab { position: fixed; right: 20px; bottom: 20px; background: var(--gold); color: #0d0d0d;
-         padding: 12px 20px; text-decoration: none; font-weight: 600; font-size: 14px; }
-  footer { text-align: center; padding: 40px; color: var(--muted); font-size: 13px; }
-</style>
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            margin: 0 15px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #cccccc; /* Серый при наведении */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .post {
+            background-color: #111111;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 3px solid #ffffff; /* Белая полоска слева */
+            text-align: left;
+        }
+
+        .post h2 {
+            color: #ffffff;
+            margin-top: 0;
+        }
+
+        .post p {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        form {
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: #ffffff;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: #111111;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #ffffff;
+            color: #000000;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background-color: #cccccc;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding-bottom: 40px;
+            font-size: 1.5rem;
+            color: #ffffff;
+            font-style: italic;
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <h1>СПЛЕТ<span>НИЦА</span></h1>
-  <p class="tagline">Единственный источник в скандальные жизни города</p>
-</header>
+    <header>
+        <h1>GOSSIPGIRL</h1>
+        <nav>
+            <a href="#">News</a>
+        </nav>
+    </header>
 
-<div class="wrap">
+    <div class="container">
+        <!-- Пост 1 -->
+        <div class="post">
+            <h2>Breaking News: The Party of the Year</h2>
+            <p>Rumors are flying that the biggest event of the season is happening this weekend. Sources say the guest list is top secret, but someone leaked a few names...</p>
+        </div>
 
-  <article>
-    <div class="category">Вечеринки</div>
-    <h2>Кто разбил сердце звезды вечера?</h2>
-    <div class="time">Сегодня, 23:47 · 1 204 просмотра</div>
-    <p class="teaser">Кто-то видел эту пару у выхода из ресторана ровно в полночь...</p>
-    <p>Здесь текст поста: коротко, ехидно, без имён. Два-три абзаца, интрига нарастает,
-       а развязка — в следующем посте.</p>
-    <p class="sign">XOXO, Сплетница</p>
-  </article>
+        <!-- Пост 2 -->
+        <div class="post">
+            <h2>Exclusive: Who Broke Up?</h2>
+            <p>We got a tip that a certain couple from the Upper East Side is no longer together. Details are scarce, but our spies are on the case.</p>
+        </div>
+    </div>
 
-  <article>
-    <div class="category">Горячее</div>
-    <h2>Слив недели: что скрывали все</h2>
-    <div class="time">Вчера, 19:02 · 3 860 просмотров</div>
-    <p class="teaser">Тайное всегда становится явным — и это только начало.</p>
-    <p>Текст поста...</p>
-    <p class="sign">XOXO, Сплетница</p>
-  </article>
-
-  <section class="tips" id="tips">
-    <h3>Слить наводку</h3>
-    <p class="tagline">Ваша тайна останется тайной. Клятимортис.</p>
-    <form action="mailto:yourmail@example.com" method="post">
-      <input type="text" name="nick" placeholder="Псевдоним (необязательно)">
-      <textarea name="tip" rows="4" placeholder="Ваша наводка..."></textarea>
-      <button type="submit">Отправить наводку</button>
+    <form>
+        <label for="tip">Слить наводку (Submit a Tip)</label>
+        <input type="text" id="tip" placeholder="Твой инсайд здесь...">
+        <button type="submit">Отправить</button>
     </form>
-  </section>
 
-</div>
-
-<a class="fab" href="#tips">Слить наводку</a>
-<footer>XOXO, Сплетница · «Тайна всегда выходит наружу»</footer>
+    <footer>
+        XOXO, Gossipgirl
+    </footer>
 
 </body>
 </html>
