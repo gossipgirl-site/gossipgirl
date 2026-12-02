@@ -125,20 +125,25 @@
         .form-group textarea:focus { border-color: #cccccc; }
         
         button.submit-btn {
-        : #ffffff;
-            color: #000000;
-            padding: 12px 30px;
+            background: #D8B4D4;
+            color: #222222;
+            padding: 15px 30px;
             border: none;
             font-weight: bold;
             text-transform: uppercase;
             cursor: pointer;
             letter-spacing: 2px;
             font-family: 'Montserrat', sans-serif;
-            transition: transform 0.2s, background 0.2s;
+            border-radius: 50px;
+            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(216, 180, 212, 0.4);
         }
         button.submit-btn:hover {
-            background: #cccccc;
-            transform: scale(1.05);
+            background: #C49CB3;
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(216, 180, 212, 0.6);
         }
 
         /* Подвал (XOXO и фраза) */
@@ -173,7 +178,7 @@
     <div class="info-block">
         <h2>Welcome</h2>
         <p>to Gossip Girl. Здесь всё обо всех и обо всём.</p>
-        <p>Все сплетни отправляют <b>анонимно</b>.</p>
+        <p>Все сплетни отправляются <b>анонимно</b>.</p>
     </div>
 
     <div class="info-block">
