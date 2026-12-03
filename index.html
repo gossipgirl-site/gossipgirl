@@ -123,6 +123,33 @@
             outline: none;
         }
         .form-group textarea:focus { border-color: #cccccc; }
+
+        /* Поле загрузки фото */
+        .photo-input {
+width: 100%;
+            padding: 12px;
+            background: rgba(17, 17, 17, 0.85);
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            box-sizing: border-box;
+            font-size: 0.9rem;
+        }
+        .photo-input::file-selector-button {
+            background: #D8B4D4;
+            color: #222222;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            margin-right: 10px;
+        }
+        .photo-input::file-selector-button:hover {
+            background: #C49CB3;
+        }
         
         button.submit-btn {
             background: #D8B4D4;
@@ -187,12 +214,17 @@
 
     <div class="form-container" id="tips">
         <!-- Форма отправки -->
-        <form action="https://api.web3forms.com/submit" method="POST">
+        <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="access_key" value="07253dd0-bcec-4462-b197-8f21d0bebcbf">
 
             <div class="form-group">
                 <label for="tip">Написать сплетню</label>
                 <textarea id="tip" name="message" rows="4" placeholder="Твой инсайд здесь..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="photo">Прикрепить фото (необязательно)</label>
+                <input type="file" id="photo" name="attachment" accept="image/*" class="photo-input">
             </div>
 
             <button type="submit" class="submit-btn">Отправить сплетню</button>
@@ -201,11 +233,11 @@
 
     <footer>
         <span class="signature-line">XOXO, Gossipgirl</span>
-        <span class="tagline-line">"Тайна всегда выходит наружу" </span>
+        <span class="tagline-line">"Тайна всегда выходит наружу"</span>
     </footer>
 
     <!-- Плавающая кнопка — ведёт к форме -->
     <a href="#tips" class="float-btn">Написать сплетню</a>
 
 </body>
-</html>i
+</html>
