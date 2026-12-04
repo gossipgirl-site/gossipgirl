@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GOSSIPGIRL</title>
-    <!-- Подключаем шрифт Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             margin: 0;
@@ -15,35 +14,31 @@
             color: #ffffff;
             font-family: 'Montserrat', sans-serif;
             text-align: center;
-            /* Замени background.jpg на свою картинку с городом */
             background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
                         url('background.jpg') no-repeat center center fixed;
             background-size: cover;
             min-height: 100vh;
         }
-        
-        header { 
-            padding: 40px 20px; 
-            border-bottom: 1px solid #ffffff; 
-            text-align: center;
+
+        header {
+            padding: 40px 20px;
+            border-bottom: 1px solid #ffffff;
         }
-        
-        /* СТИЛЬ ЗАГОЛОВКА ПОД GOSSIP GIRL */
+
         h1 {
             margin: 0;
             font-size: clamp(1.6rem, 8vw, 3.5rem);
             text-transform: uppercase;
             letter-spacing: clamp(4px, 2vw, 12px);
-            font-weight: 100;
-            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
             color: #ffffff;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.6),
-                         0 0 20px rgba(255, 255, 255, 0.4),
-                         0 0 40px rgba(255, 255, 255, 0.2);
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8),
+                         0 0 15px rgba(216, 180, 212, 0.9),
+                         0 0 30px rgba(216, 180, 212, 0.6),
+                         0 0 60px rgba(216, 180, 212, 0.4);
             white-space: nowrap;
         }
 
-        /* Блоки в едином стиле: Welcome и Breaking News */
         .info-block {
             max-width: 800px;
             margin: 40px auto;
@@ -66,19 +61,15 @@
             font-weight: 300;
             line-height: 1.5;
         }
-        .info-block b {
-            color: #ffffff;
-            font-weight: 700;
-        }
+        .info-block b { color: #ffffff; font-weight: 700; }
 
-        /* Плавающая кнопка в правом нижнем углу */
         .float-btn {
             position: fixed;
             bottom: 25px;
             right: 25px;
             z-index: 100;
-            background: #ffffff;
-            color: #000000;
+            background: #D8B4D4;
+            color: #222222;
             padding: 14px 22px;
             border-radius: 30px;
             text-decoration: none;
@@ -86,15 +77,14 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             font-size: 0.85rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 15px rgba(216, 180, 212, 0.5);
             transition: transform 0.2s, background 0.2s;
         }
         .float-btn:hover {
-            background: #cccccc;
+            background: #C49CB3;
             transform: scale(1.05);
         }
 
-        /* Форма */
         .form-container {
             max-width: 600px;
             margin: 40px auto;
@@ -124,14 +114,21 @@
         }
         .form-group textarea:focus { border-color: #cccccc; }
 
-        /* Поле загрузки фото */
+        .photo-preview {
+            margin-top: 10px;
+            max-width: 100%;
+            border-radius: 8px;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
         .photo-input {
-width: 100%;
+            width: 100%;
             padding: 12px;
             background: rgba(17, 17, 17, 0.85);
             border: 1px solid #ffffff;
             color: #ffffff;
-            border-radius: 8px;
+border-radius: 8px;
             font-family: 'Montserrat', sans-serif;
             box-sizing: border-box;
             font-size: 0.9rem;
@@ -147,10 +144,8 @@ width: 100%;
             font-family: 'Montserrat', sans-serif;
             margin-right: 10px;
         }
-        .photo-input::file-selector-button:hover {
-            background: #C49CB3;
-        }
-        
+        .photo-input::file-selector-button:hover { background: #C49CB3; }
+
         button.submit-btn {
             background: #D8B4D4;
             color: #222222;
@@ -172,27 +167,120 @@ width: 100%;
             transform: scale(1.03);
             box-shadow: 0 6px 20px rgba(216, 180, 212, 0.6);
         }
+        button.submit-btn:disabled { opacity: 0.6; cursor: wait; }
 
-        /* Подвал (XOXO и фраза) */
+        /* --- ЛЕНТА СПЛЕТЕН --- */
+        .gossip-feed {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .gossip-feed > h2 {
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+        .gossip-card {
+            background: rgba(17, 17, 17, 0.9);
+            border-left: 3px solid #D8B4D4;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .gossip-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 15px;
+            object-fit: cover;
+        }
+        .gossip-card h3 {
+            color: #D8B4D4;
+            font-weight: 600;
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+        .gossip-card p.text {
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Опубликованные комментарии внутри карточки */
+        .published-comments {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed #555;
+        }
+        .published-comments p {
+            margin: 8px 0;
+            color: #cccccc;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+        .published-comments b { color: #D8B4D4; }
+
+        /* Форма комментария под постом */
+        .comment-form {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #555;
+        }
+        .comment-form label {
+            display: block;
+            color: #D8B4D4;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .comment-form textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #555;
+            color: #ffffff;
+            box-sizing: border-box;
+            resize: vertical;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .comment-form textarea:focus { border-color: #D8B4D4; }
+        .comment-form button {
+            margin-top: 10px;
+            background: #D8B4D4;
+            color: #222222;
+            padding: 10px 20px;
+            border: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1px;
+            font-size: 0.75rem;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 30px;
+            transition: background 0.2s;
+        }
+        .comment-form button:hover { background: #C49CB3; }
+        .comment-form button:disabled { opacity: 0.6; cursor: wait; }
+        .comment-status {
+            display: none;
+            margin-top: 10px;
+            color: #D8B4D4;
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
         footer {
             margin-top: 60px;
             padding-bottom: 40px;
             text-align: center;
         }
-        .signature-line {
-            font-size: 1.5rem;
-            color: #ffffff;
-            font-style: italic;
-            margin-bottom: 5px;
-            display: block;
-        }
-        .tagline-line {
-            font-size: 1rem;
-            color: #aaaaaa;
-            font-style: italic;
-            letter-spacing: 2px;
-            display: block;
-        }
+        .signature-line { font-size: 1.5rem; color: #ffffff; font-style: italic; margin-bottom: 5px; display: block; }
+        .tagline-line { font-size: 1rem; color: #aaaaaa; font-style: italic; letter-spacing: 2px; display: block; }
     </style>
 </head>
 <body>
@@ -201,7 +289,6 @@ width: 100%;
         <h1>GOSSIPGIRL</h1>
     </header>
 
-    <!-- Приветствие в стиле Breaking News -->
     <div class="info-block">
         <h2>Welcome</h2>
         <p>to Gossip Girl. Здесь всё обо всех и обо всём.</p>
@@ -212,9 +299,9 @@ width: 100%;
         <h2>BREAKING NEWS</h2>
     </div>
 
+    <!-- Форма отправки сплетен (письма приходят на xoxo1020@yandex.ru) -->
     <div class="form-container" id="tips">
-        <!-- Форма отправки -->
-        <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
+        <form id="gossipForm" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="07253dd0-bcec-4462-b197-8f21d0bebcbf">
 
             <div class="form-group">
@@ -224,20 +311,168 @@ width: 100%;
 
             <div class="form-group">
                 <label for="photo">Прикрепить фото (необязательно)</label>
-                <input type="file" id="photo" name="attachment" accept="image/*" class="photo-input">
+                <input type="file" id="photo" name="photo_file" accept="image/*" class="photo-input">
+                <p style="font-size: 0.8rem; color: #aaaaaa; margin-top: 5px;">В письме придёт ссылка на фото.</p>
+                <img id="preview" src="" alt="Preview" class="photo-preview">
             </div>
 
             <button type="submit" class="submit-btn">Отправить сплетню</button>
         </form>
     </div>
 
+    <!-- ЛЕНТА СПЛЕТЕН -->
+    <section class="gossip-feed">
+        <h2>HOT GOSSIP</h2>
+
+        <!-- КАРТОЧКА 1 -->
+        <div class="gossip-card">
+            <h3>Сплетня от анонима</h3>
+            <p class="text">Говорят, что в 10Б кто-то слил контрольную по математике. Все в шоке, учителя проверяют телефоны.</p>
+            <!-- Фото из письма: вставь ссылку в src -->
+            <img src="https://res.cloudinary.com/buqncqwp/image/upload/v1234567890/example_photo.jpg" alt="Gossip Photo">
+
+            <!-- Опубликованные комментарии: дописывай сюда вручную -->
+            <div class="published-comments">
+                <!-- Пример: <p><b>Аноним:</b> Ооо, это про Марину??</p> -->
+            </div>
+
+            <!-- Форма комментария -->
+            <div class="comment-form">
+                <label>Оставить анонимный комментарий</label>
+                <textarea rows="2" placeholder="Что скажешь?.."></textarea>
+                <button type="button">Отправить комментарий</button>
+                <p class="comment-status">Спасибо! Комментарий отправлен.</p>
+            </div>
+        </div>
+
+        <!-- КАРТОЧКА 2 -->
+        <div class="gossip-card">
+            <h3>Инсайд дня</h3>
+            <p class="text">Директор объявил, что в пятницу будет внеплановая дискотека. Но никто не верит, пока не появится приказ.</p>
+
+            <div class="published-comments"></div>
+
+            <div class="comment-form">
+                <label>Оставить анонимный комментарий</label>
+                <textarea rows="2" placeholder="Что скажешь?.."></textarea>
+                <button type="button">Отправить комментарий</button>
+                <p class="comment-status">Спасибо! Комментарий отправлен.</p>
+            </div>
+        </div>
+    </section>
+
     <footer>
         <span class="signature-line">XOXO, Gossipgirl</span>
         <span class="tagline-line">"Тайна всегда выходит наружу"</span>
-    </footer>
+        </footer>
 
-    <!-- Плавающая кнопка — ведёт к форме -->
     <a href="#tips" class="float-btn">Написать сплетню</a>
+
+    <!-- Скрипт: превью фото + загрузка в Cloudinary -->
+    <script>
+        const photoInput = document.getElementById('photo');
+        const preview = document.getElementById('preview');
+
+        photoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    preview.src = ev.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+
+        document.getElementById('gossipForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const form = this;
+            const fileInput = document.getElementById('photo');
+            const file = fileInput.files[0];
+            const submitBtn = form.querySelector('.submit-btn');
+
+            const cloudName = 'buqncqwp';
+            const uploadPreset = 'gossip_preset';
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправляю...';
+
+            let photoUrl = '';
+
+            if (file) {
+                try {
+                    const fd = new FormData();
+                    fd.append('file', file);
+                    fd.append('upload_preset', uploadPreset);
+
+                    const res = await fetch('https://api.cloudinary.com/v1_1/' + cloudName + '/image/upload', {
+                        method: 'POST',
+                        body: fd
+                    });
+                    const data = await res.json();
+                    if (data.secure_url) {
+                        photoUrl = data.secure_url;
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+
+            if (photoUrl) {
+                const hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = 'photo_link';
+                hidden.value = photoUrl;
+                form.appendChild(hidden);
+            }
+
+            form.submit();
+        });
+    </script>
+
+    <!-- Скрипт комментариев: отправляет на thcghtfh@yandex.ru с пометкой, к какому посту -->
+    <script>
+        const commentAccessKey = '73d7b85c-895f-41a3-89ce-3cd45288e359';
+
+        document.querySelectorAll('.comment-form').forEach(function(block) {
+            const btn = block.querySelector('button');
+            const textarea = block.querySelector('textarea');
+            const status = block.querySelector('.comment-status');
+            const postTitle = block.closest('.gossip-card').querySelector('h3').textContent;
+
+            btn.addEventListener('click', async function() {
+                const text = textarea.value.trim();
+                if (!text) return;
+
+                btn.disabled = true;
+                btn.textContent = 'Отправляю...';
+
+                try {
+                    await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            access_key: commentAccessKey,
+                            subject: 'Комментарий к посту: ' + postTitle,
+                            from_name: 'Аноним',
+                            message: 'Анонимный комментарий к посту "' + postTitle + '":\n\n' + text
+                        })
+                    });
+                    textarea.value = '';
+                    status.style.display = 'block';
+                    setTimeout(function() { status.style.display = 'none'; }, 4000);
+                } catch (err) {
+                    console.error(err);
+                }
+
+                btn.disabled = false;
+                btn.textContent = 'Отправить комментарий';
+            });
+        });
+        </script>
 
 </body>
 </html>
